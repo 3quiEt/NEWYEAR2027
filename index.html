@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Звёздный Залп — Каталог салютов</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            night: '#0b0e17',
+            card: '#131826',
+            gold: '#fbbf24',
+            crimson: '#ef4444',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Плавные анимации и фоновые эффекты ночного неба */
+    body {
+      background-color: #0b0e17;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(251, 191, 36, 0.08) 0%, transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(239, 68, 68, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.05) 0%, transparent 45%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+
+    /* Эффект звёздного неба */
+    .stars {
+      background-image:
+        radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 80px 120px, #fbbf24, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 160px 60px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1.2px 1.2px at 250px 190px, #fde68a, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 320px 90px, #ffffff, rgba(0,0,0,0));
+      background-repeat: repeat;
+      background-size: 360px 240px;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    /* Анимация карточки при наведении */
+    .firework-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .firework-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 0 20px 40px -15px rgba(251, 191, 36, 0.18), 0 0 20px -5px rgba(239, 68, 68, 0.15);
+    }
+
+    /* Анимация SVG-вспышки внутри карточки */
+    .firework-svg {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .firework-card:hover .firework-svg {
+      transform: scale(1.06);
+    }
+
+    /* Анимация модального окна */
+    .modal-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .modal-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-content {
+      transform: scale(0.94) translateY(16px);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .modal-backdrop.active .modal-content {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold/30 selection:text-gold relative">
+  <!-- Фоновый слой звёзд -->
+  <div class="stars fixed inset-0 z-0"></div>
+
+  <!-- Основной контейнер -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    
+    <!-- Шапка сайта -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-8 mb-10 border-b border-slate-800/80">
+      <div class="flex items-center gap-3.5">
+        <!-- Логотип -->
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold to-crimson p-[1.5px] shadow-lg shadow-crimson/20 shrink-0">
+          <div class="w-full h-full rounded-[14px] bg-night flex items-center justify-center">
+            <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              <circle cx="12" cy="12" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-amber-100 to-gold bg-clip-text text-transparent">
+            Звёздный Залп
+          </h1>
+          <p class="text-sm text-slate-400">Батареи салютов и пиротехника для яркого праздника</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-3 text-xs sm:text-sm text-slate-300">
+        <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-card border border-slate-800">
+          <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+          В наличии: 6 позиций
+        </span>
+      </div>
+    </header>
+
+    <!-- Заголовок каталога -->
+    <section class="mb-8">
+      <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">Каталог салютов</h2>
+      <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
+        Выберите понравившийся фейерверк и нажмите «Подробнее», чтобы узнать количество залпов, калибр и высоту взлёта.
+      </p>
+    </section>
+
+    <!-- Сетка товаров (заполняется через JS) -->
+    <main id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      <!-- Карточки салютов -->
+    </main>
+
+    <!-- Подвал -->
+    <footer class="mt-16 pt-8 border-t border-slate-800/80 text-center text-xs sm:text-sm text-slate-500">
+      <p>© 2026 Звёздный Залп — Каталог пиротехники. Все эффекты носят демонстрационный характер.</p>
+    </footer>
+  </div>
+
+  <!-- Модальное окно с характеристиками -->
+  <div id="product-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content relative w-full max-w-lg rounded-3xl bg-card border border-slate-700/80 shadow-2xl overflow-hidden">
+      
+      <!-- Кнопка закрытия (X) -->
+      <button id="modal-close" type="button" aria-label="Закрыть окно" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-night/80 hover:bg-crimson text-slate-300 hover:text-white border border-slate-700/80 flex items-center justify-center transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <!-- Изображение в модалке -->
+      <div id="modal-visual" class="w-full h-52 sm:h-60 bg-night relative overflow-hidden border-b border-slate-800">
+        <!-- SVG генерируется динамически -->
+      </div>
+
+      <!-- Контент модалки -->
+      <div class="p-6 sm:p-7">
+        <div class="flex items-start justify-between gap-4 mb-3">
+          <h3 id="modal-title" class="text-2xl font-bold text-white"></h3>
+          <span id="modal-price" class="shrink-0 px-3 py-1 rounded-full text-sm font-bold bg-gold/15 text-gold border border-gold/30"></span>
+        </div>
+
+        <p id="modal-description" class="text-slate-300 text-sm leading-relaxed mb-6"></p>
+
+        <!-- Характеристики: Залпы, Калибр, Высота -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="rounded-2xl bg-night/90 border border-slate-800 p-3.5 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">Залпы</div>
+            <div id="modal-shots" class="text-base sm:text-lg font-bold text-gold"></div>
+          </div>
+          <div class="rounded-2xl bg-night/90 border border-slate-800 p-3.5 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">Калибр</div>
+            <div id="modal-caliber" class="text-sm sm:text-base font-bold text-white"></div>
+          </div>
+          <div class="rounded-2xl bg-night/90 border border-slate-800 p-3.5 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">Высота</div>
+            <div id="modal-height" class="text-base sm:text-lg font-bold text-crimson"></div>
+          </div>
+        </div>
+
+        <button id="modal-ok" type="button" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-gold to-amber-500 hover:from-amber-300 hover:to-gold text-night font-bold text-sm sm:text-base shadow-lg shadow-gold/20 transition-all active:scale-[0.99] cursor-pointer">
+          Понятно, закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Данные о салютах для каталога
+    const fireworks = [
+      {
+        id: 1,
+        title: "Ночная Феерия",
+        price: "4 900 ₽",
+        shots: "49 залпов",
+        caliber: "1.2 дюйма (30 мм)",
+        height: "до 35 м",
+        description: "Яркий каскад золотых и рубиновых пионов, раскрывающихся в небе с эффектом мягкого мерцания и громким финальным залпом.",
+        colors: { primary: "#fbbf24", secondary: "#ef4444", glow: "rgba(251, 191, 36, 0.35)", bg: "#101321" },
+        pattern: "peony"
+      },
+      {
+        id: 2,
+        title: "Золотой Дракон",
+        price: "6 500 ₽",
+        shots: "64 залпа",
+        caliber: "1.0 дюйма (25 мм)",
+        height: "до 30 м",
+        description: "Мощная батарея с плотными золотыми хвостами, переходящими в хризантемы с треском и огненным дождём.",
+        colors: { primary: "#f59e0b", secondary: "#fef08a", glow: "rgba(245, 158, 11, 0.4)", bg: "#141016" },
+        pattern: "willow"
+      },
+      {
+        id: 3,
+        title: "Королевский Залп",
+        price: "11 900 ₽",
+        shots: "100 залпов",
+        caliber: "1.2 дюйма (30 мм)",
+        height: "до 40 м",
+        description: "Торжественное шоу на полторы минуты: веерные вылеты сменяются крупными парчовыми коронами и синим мерцанием.",
+        colors: { primary: "#ef4444", secondary: "#fbbf24", glow: "rgba(239, 68, 68, 0.35)", bg: "#140f1d" },
+        pattern: "crown"
+      },
+      {
+        id: 4,
+        title: "Северное Сияние",
+        price: "5 400 ₽",
+        shots: "36 залпов",
+        caliber: "1.0 дюйма (25 мм)",
+        height: "до 28 м",
+        description: "Волшебное сочетание изумрудных, бирюзовых и серебристых волн, создающих атмосферу полярного неба.",
+        colors: { primary: "#38bdf8", secondary: "#34d399", glow: "rgba(56, 189, 248, 0.35)", bg: "#0c1622" },
+        pattern: "wave"
+      },
+      {
+        id: 5,
+        title: "Огненный Вихрь",
+        price: "3 800 ₽",
+        shots: "25 залпов",
+        caliber: "1.2 дюйма (30 мм)",
+        height: "до 35 м",
+        description: "Динамичный салют со спиральными кометами, оранжевыми вспышками и насыщенным трещащим финалом.",
+        colors: { primary: "#f97316", secondary: "#fb7185", glow: "rgba(249, 115, 22, 0.4)", bg: "#171015" },
+        pattern: "burst"
+      },
+      {
+        id: 6,
+        title: "Император",
+        price: "15 500 ₽",
+        shots: "120 залпов",
+        caliber: "1.5 дюйма (38 мм)",
+        height: "до 45 м",
+        description: "Флагманская батарея калибра профи-уровня. Гигантские сферы пурпурного и золотого цвета озаряют всё небо.",
+        colors: { primary: "#c084fc", secondary: "#fbbf24", glow: "rgba(192, 132, 252, 0.35)", bg: "#120f24" },
+        pattern: "imperial"
+      }
+    ];
+
+    /**
+     * Генерирует стилизованный SVG-рисунок взрыва салюта
+     * для каждого товара с уникальным узором и цветовой гаммой.
+     */
+    function createFireworkSVG(item) {
+      const { primary, secondary, glow, bg } = item.colors;
+
+      // Разные наборы лучей для визуального разнообразия
+      const rays = [];
+      const count = item.pattern === "imperial" ? 18 : item.pattern === "crown" ? 14 : 12;
+      for (let i = 0; i < count; i++) {
+        const angle = (360 / count) * i;
+        const len = i % 2 === 0 ? 58 : 38;
+        const strokeColor = i % 2 === 0 ? primary : secondary;
+        rays.push(`
+          <line x1="0" y1="0" x2="0" y2="-${len}"
+            stroke="${strokeColor}" stroke-width="${i % 2 === 0 ? 2.6 : 1.8}"
+            stroke-linecap="round"
+            transform="rotate(${angle})" opacity="${i % 2 === 0 ? 0.95 : 0.75}" />
+          <circle cx="0" cy="-${len + 4}" r="${i % 2 === 0 ? 3.2 : 2}"
+            fill="${strokeColor}" transform="rotate(${angle})" />
+        `);
+      }
+
+      // Дополнительные искры на фоне
+      const secondaryX = item.pattern === "wave" ? 85 : item.pattern === "willow" ? 235 : 225;
+      const secondaryY = item.pattern === "peony" ? 125 : 68;
+
+      return `
+        <svg class="firework-svg w-full h-full object-cover" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="glow-${item.id}" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="${glow}" />
+              <stop offset="100%" stop-color="${bg}" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <!-- Фон ночного неба -->
+          <rect width="320" height="200" fill="${bg}" />
+          <!-- Силуэт города/горизонта -->
+          <path d="M0 200 L0 178 L25 178 L25 168 L48 168 L48 182 L75 182 L75 160 L98 160 L98 185 L135 185 L135 172 L162 172 L162 184 L205 184 L205 162 L228 162 L228 180 L265 180 L265 169 L292 169 L292 183 L320 183 L320 200 Z" fill="#07090f" />
+          <!-- Свечение -->
+          <circle cx="160" cy="88" r="85" fill="url(#glow-${item.id})" />
+          <!-- Мелкие звёзды -->
+          <circle cx="38" cy="40" r="1.2" fill="#fff" opacity="0.6" />
+          <circle cx="280" cy="35" r="1.5" fill="${secondary}" opacity="0.7" />
+          <circle cx="115" cy="28" r="1" fill="#fff" opacity="0.5" />
+          <circle cx="260" cy="135" r="1.2" fill="#fff" opacity="0.5" />
+          <circle cx="52" cy="115" r="1.1" fill="${primary}" opacity="0.6" />
+          <!-- Малый вспомогательный залп -->
+          <g transform="translate(${secondaryX}, ${secondaryY}) scale(0.45)" opacity="0.85">
+            ${rays.slice(0, 8).join("")}
+            <circle cx="0" cy="0" r="5" fill="#fff" />
+          </g>
+          <!-- Главный залп -->
+          <g transform="translate(160, 88)">
+            ${rays.join("")}
+            <circle cx="0" cy="0" r="6" fill="#fff" opacity="0.95" />
+            <circle cx="0" cy="0" r="12" fill="${primary}" opacity="0.35" />
+          </g>
+        </svg>
+      `;
+    }
+
+    // Отрисовка каталога
+    const catalogGrid = document.getElementById("catalog-grid");
+
+    fireworks.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "firework-card rounded-3xl bg-card border border-slate-800/90 overflow-hidden flex flex-col";
+      card.innerHTML = `
+        <div class="relative h-52 bg-night overflow-hidden border-b border-slate-800/80">
+          ${createFireworkSVG(item)}
+          <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full text-xs font-semibold bg-night/80 backdrop-blur-md text-gold border border-gold/25">
+            ${item.shots}
+          </span>
+        </div>
+        <div class="p-5 sm:p-6 flex flex-col flex-1">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <h3 class="text-lg sm:text-xl font-bold text-white leading-snug">${item.title}</h3>
+            <span class="text-sm font-bold text-gold whitespace-nowrap mt-0.5">${item.price}</span>
+          </div>
+          <p class="text-xs text-slate-400 mb-5">Калибр: ${item.caliber} • Высота: ${item.height}</p>
+          <button
+            type="button"
+            data-id="${item.id}"
+            class="open-modal-btn mt-auto w-full py-3 px-4 rounded-2xl bg-slate-800/90 hover:bg-gradient-to-r hover:from-gold hover:to-amber-500 text-white hover:text-night font-semibold text-sm border border-slate-700 hover:border-transparent transition-all duration-200 cursor-pointer"
+          >
+            Подробнее
+          </button>
+        </div>
+      `;
+      catalogGrid.appendChild(card);
+    });
+
+    // Логика модального окна
+    const modal = document.getElementById("product-modal");
+    const modalVisual = document.getElementById("modal-visual");
+    const modalTitle = document.getElementById("modal-title");
+    const modalPrice = document.getElementById("modal-price");
+    const modalDescription = document.getElementById("modal-description");
+    const modalShots = document.getElementById("modal-shots");
+    const modalCaliber = document.getElementById("modal-caliber");
+    const modalHeight = document.getElementById("modal-height");
+    const closeBtn = document.getElementById("modal-close");
+    const okBtn = document.getElementById("modal-ok");
+
+    function openModal(id) {
+      const item = fireworks.find((f) => f.id === Number(id));
+      if (!item) return;
+
+      modalVisual.innerHTML = createFireworkSVG(item);
+      modalTitle.textContent = item.title;
+      modalPrice.textContent = item.price;
+      modalDescription.textContent = item.description;
+      modalShots.textContent = item.shots;
+      modalCaliber.textContent = item.caliber;
+      modalHeight.textContent = item.height;
+
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    // Обработчики кликов по кнопкам "Подробнее"
+    catalogGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".open-modal-btn");
+      if (btn) {
+        openModal(btn.dataset.id);
+      }
+    });
+
+    // Закрытие по кнопкам
+    closeBtn.addEventListener("click", closeModal);
+    okBtn.addEventListener("click", closeModal);
+
+    // Закрытие по клику вне окна
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    // Закрытие по клавише Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("active")) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
