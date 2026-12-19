@@ -65,7 +65,7 @@
       z-index: 1;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 32px 20px 56px;
+      padding: 32px 20px 96px;
     }
 
     /* Шапка */
@@ -190,9 +190,43 @@
       color: var(--gold);
     }
 
-    /* Заголовок каталога */
+    /* Фиксированная корзина при скролле */
+    .floating-cart-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+      color: var(--bg-night);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(251, 191, 36, 0.35);
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+
+    .floating-cart-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .floating-cart-btn .cart-count {
+      background: var(--bg-night);
+      color: var(--gold);
+      min-width: 22px;
+      height: 22px;
+    }
+
+    /* Заголовок каталога и фильтры */
     .catalog-head {
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .catalog-title {
@@ -205,6 +239,76 @@
       color: var(--text-muted);
       font-size: 0.95rem;
       max-width: 640px;
+    }
+
+    .filters-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 26px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(19, 24, 38, 0.85);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .filters-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(11, 14, 23, 0.85);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--border-gold);
+    }
+
+    .filters-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .shots-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(11, 14, 23, 0.75);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--border-gold);
+      color: var(--gold);
+    }
+
+    .filter-chip.is-active {
+      background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+      color: var(--bg-night);
+      border-color: transparent;
     }
 
     /* Сетка карточек */
@@ -226,7 +330,12 @@
         gap: 18px;
       }
       .container {
-        padding: 20px 16px 40px;
+        padding: 20px 16px 92px;
+      }
+      .floating-cart-btn {
+        right: 16px;
+        bottom: 16px;
+        padding: 12px 16px;
       }
     }
 
@@ -319,8 +428,14 @@
       margin-bottom: 18px;
     }
 
-    .btn-details {
+    .card-actions {
       margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .btn-details {
       width: 100%;
       padding: 12px 16px;
       border-radius: var(--radius-md);
@@ -339,6 +454,26 @@
       color: var(--bg-night);
       border-color: transparent;
       box-shadow: 0 10px 20px -8px rgba(251, 191, 36, 0.45);
+    }
+
+    .btn-card-cart {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .btn-card-cart:hover {
+      background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+      color: var(--bg-night);
+      border-color: transparent;
     }
 
     /* Заглушка изображения при отсутствии файла */
@@ -729,7 +864,33 @@
 
     .cart-footer-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 10px;
+    }
+
+    .btn-whatsapp {
+      flex: 1 1 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: filter 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-whatsapp:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-whatsapp.is-disabled {
+      opacity: 0.45;
+      pointer-events: none;
     }
 
     .btn-clear-cart {
@@ -748,10 +909,15 @@
       background: rgba(239, 68, 68, 0.25);
     }
 
+    .cart-footer-actions .btn-ok {
+      flex: 1 1 auto;
+      width: auto;
+    }
+
     .cart-toast {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
+      bottom: 84px;
+      right: 22px;
       z-index: 2000;
       padding: 12px 18px;
       border-radius: var(--radius-md);
@@ -812,12 +978,26 @@
       </p>
     </section>
 
+    <section class="filters-panel" aria-label="Фильтры каталога">
+      <div class="filters-top">
+        <input id="catalog-search" class="search-input" type="search" placeholder="Поиск по названию салюта...">
+        <span id="filtered-count" class="filters-label"></span>
+      </div>
+      <div id="shots-filters" class="shots-filters" role="group" aria-label="Фильтр по залпам"></div>
+    </section>
+
     <main id="catalog-grid" class="catalog-grid" aria-label="Список салютов"></main>
 
     <footer class="footer">
       <p>© 2026 Звёздный Залп — Каталог пиротехники.</p>
     </footer>
   </div>
+
+  <!-- Фиксированная кнопка корзины при скролле -->
+  <button id="floating-cart-btn" class="floating-cart-btn" type="button" aria-label="Открыть корзину">
+    <span>Корзина</span>
+    <span id="floating-cart-badge" class="cart-count">0</span>
+  </button>
 
   <!-- Модальное окно товара -->
   <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
@@ -883,6 +1063,7 @@
           <span id="cart-total" class="cart-total-value">0 ₸</span>
         </div>
         <div class="cart-footer-actions">
+          <button id="cart-whatsapp-btn" class="btn-whatsapp is-disabled" type="button">Оформить заказ в WhatsApp</button>
           <button id="cart-clear" class="btn-clear-cart" type="button">Очистить</button>
           <button id="cart-ok" class="btn-ok" type="button">Закрыть корзину</button>
         </div>
@@ -1265,7 +1446,7 @@
         height: "до 30–35 м",
         description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
       },
-            {
+      {
         id: 38,
         name: "ВОСТОЧНЫЙ БАЗАР",
         image: "img/vostochnibazar.jpeg",
@@ -1495,7 +1676,7 @@
         height: "до 30–35 м",
         description: "Большой новогодний микс-салют с чередованием цветных хризантем, искристых комет и финального залпа."
       },
-            {
+      {
         id: 61,
         name: "ЧУДО НОВОГОДНЕГО САЛЮТА",
         image: "img/chudonovogodnegosalyta.jpg",
@@ -1897,8 +2078,14 @@
       },
     ];
 
+    const WHATSAPP_PHONE = '7475186546';
+
     const catalogGrid = document.getElementById('catalog-grid');
     const itemsCount = document.getElementById('items-count');
+    const filteredCount = document.getElementById('filtered-count');
+    const catalogSearch = document.getElementById('catalog-search');
+    const shotsFiltersEl = document.getElementById('shots-filters');
+
     const modalOverlay = document.getElementById('modal-overlay');
     const modalMedia = document.getElementById('modal-media');
     const modalTitle = document.getElementById('modal-title');
@@ -1912,11 +2099,14 @@
     const modalOkBtn = document.getElementById('modal-ok');
 
     const openCartBtn = document.getElementById('open-cart-btn');
+    const floatingCartBtn = document.getElementById('floating-cart-btn');
     const cartBadge = document.getElementById('cart-badge');
+    const floatingCartBadge = document.getElementById('floating-cart-badge');
     const cartOverlay = document.getElementById('cart-overlay');
     const cartCloseBtn = document.getElementById('cart-close');
     const cartOkBtn = document.getElementById('cart-ok');
     const cartClearBtn = document.getElementById('cart-clear');
+    const cartWhatsappBtn = document.getElementById('cart-whatsapp-btn');
     const cartList = document.getElementById('cart-list');
     const cartSubtitle = document.getElementById('cart-subtitle');
     const cartTotal = document.getElementById('cart-total');
@@ -1924,7 +2114,22 @@
 
     const CART_STORAGE_KEY = 'zvezdniy_zalp_cart_v1';
     let currentModalId = null;
+    let activeShotsFilter = 'all';
+    let searchQuery = '';
     let toastTimer = null;
+
+    function isPlaceholderItem(item) {
+      return (
+        item.id >= 58 &&
+        item.id <= 100 &&
+        item.name.trim() === 'ЧУДО НОВОГОДНЕГО САЛЮТА' &&
+        item.image.trim() === 'img/chudonovogodnegosalyta.jpg'
+      );
+    }
+
+    function getActiveFireworks() {
+      return fireworks.filter((item) => !isPlaceholderItem(item));
+    }
 
     function parsePriceNumber(priceStr) {
       const digits = String(priceStr || '').replace(/[^\d]/g, '');
@@ -2006,6 +2211,15 @@
       renderCart();
     }
 
+    function buildWhatsAppOrderText(rows, totalSum) {
+      const lines = ['Здравствуйте! Хочу оформить заказ из каталога «Звёздный Залп»:', ''];
+      rows.forEach(({ item, qty, unitPrice }, index) => {
+        lines.push(`${index + 1}. ${item.name} (${item.shots}) — ${qty} шт. × ${formatPrice(unitPrice)} = ${formatPrice(unitPrice * qty)}`);
+      });
+      lines.push('', `Итого: ${formatPrice(totalSum)}`);
+      return lines.join('\n');
+    }
+
     function renderCart() {
       let totalQty = 0;
       let totalSum = 0;
@@ -2022,13 +2236,20 @@
         .filter(Boolean);
 
       cartBadge.textContent = String(totalQty);
+      floatingCartBadge.textContent = String(totalQty);
       cartSubtitle.textContent = `Товаров: ${totalQty} шт.`;
       cartTotal.textContent = formatPrice(totalSum);
 
       if (rows.length === 0) {
-        cartList.innerHTML = '<div class="cart-empty">Корзина пока пуста. Откройте любой салют и нажмите «Добавить в корзину».</div>';
+        cartWhatsappBtn.classList.add('is-disabled');
+        cartWhatsappBtn.dataset.waUrl = '';
+        cartList.innerHTML = '<div class="cart-empty">Корзина пока пуста. Нажмите «В корзину» на карточке или внутри «Подробнее».</div>';
         return;
       }
+
+      const text = buildWhatsAppOrderText(rows, totalSum);
+      cartWhatsappBtn.classList.remove('is-disabled');
+      cartWhatsappBtn.dataset.waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
 
       cartList.innerHTML = rows
         .map(({ item, qty, unitPrice }) => `
@@ -2046,6 +2267,24 @@
             <button class="cart-remove" type="button" data-action="remove" data-id="${item.id}" aria-label="Удалить товар">✕</button>
           </div>
         `)
+        .join('');
+    }
+
+    function renderShotsFilters() {
+      const activeItems = getActiveFireworks();
+      const uniqueShots = [...new Set(activeItems.map((item) => item.shots))].sort((a, b) => {
+        const numA = parseInt(a, 10) || 0;
+        const numB = parseInt(b, 10) || 0;
+        return numA - numB || a.localeCompare(b, 'ru');
+      });
+
+      const buttons = ['all', ...uniqueShots];
+      shotsFiltersEl.innerHTML = buttons
+        .map((shots) => {
+          const label = shots === 'all' ? 'Все' : shots;
+          const activeClass = activeShotsFilter === shots ? ' is-active' : '';
+          return `<button class="filter-chip${activeClass}" type="button" data-shots="${shots}">${label}</button>`;
+        })
         .join('');
     }
 
@@ -2076,10 +2315,25 @@
 
     // Отрисовка каталога
     function renderCatalog() {
-      itemsCount.textContent = `В наличии: ${fireworks.length} позиций`;
+      const activeItems = getActiveFireworks();
+      itemsCount.textContent = `В наличии: ${activeItems.length} позиций`;
+
+      const normalizedQuery = searchQuery.trim().toLowerCase();
+      const visibleItems = activeItems.filter((item) => {
+        const matchesShots = activeShotsFilter === 'all' || item.shots === activeShotsFilter;
+        const matchesSearch = !normalizedQuery || item.name.toLowerCase().includes(normalizedQuery);
+        return matchesShots && matchesSearch;
+      });
+
+      filteredCount.textContent = `Показано: ${visibleItems.length} из ${activeItems.length}`;
       catalogGrid.innerHTML = '';
 
-      fireworks.forEach((item) => {
+      if (visibleItems.length === 0) {
+        catalogGrid.innerHTML = '<div class="cart-empty" style="grid-column: 1 / -1;">По выбранному фильтру ничего не найдено.</div>';
+        return;
+      }
+
+      visibleItems.forEach((item) => {
         const card = document.createElement('article');
         card.className = 'firework-card';
 
@@ -2100,7 +2354,10 @@
             <span class="card-price">${item.price}</span>
           </div>
           <p class="card-meta">Калибр: ${item.caliber} • Высота: ${item.height}</p>
-          <button class="btn-details" type="button" data-id="${item.id}">Подробнее</button>
+          <div class="card-actions">
+            <button class="btn-details" type="button" data-id="${item.id}">Подробнее</button>
+            <button class="btn-card-cart" type="button" data-add-id="${item.id}">В корзину</button>
+          </div>
         `;
 
         card.appendChild(media);
@@ -2151,8 +2408,27 @@
       syncBodyScrollLock();
     }
 
-    // Клик по кнопке "Подробнее" в каталоге
+    // Фильтры и поиск
+    shotsFiltersEl.addEventListener('click', (e) => {
+      const chip = e.target.closest('.filter-chip');
+      if (!chip) return;
+      activeShotsFilter = chip.dataset.shots;
+      renderShotsFilters();
+      renderCatalog();
+    });
+
+    catalogSearch.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+
+    // Клики в каталоге: "Подробнее" и "В корзину"
     catalogGrid.addEventListener('click', (e) => {
+      const addBtn = e.target.closest('.btn-card-cart');
+      if (addBtn) {
+        addToCart(addBtn.dataset.addId);
+        return;
+      }
       const btn = e.target.closest('.btn-details');
       if (btn) {
         openModal(btn.dataset.id);
@@ -2178,9 +2454,16 @@
 
     // Обработчики корзины
     openCartBtn.addEventListener('click', openCart);
+    floatingCartBtn.addEventListener('click', openCart);
     cartCloseBtn.addEventListener('click', closeCart);
     cartOkBtn.addEventListener('click', closeCart);
     cartClearBtn.addEventListener('click', clearCart);
+
+    cartWhatsappBtn.addEventListener('click', () => {
+      const url = cartWhatsappBtn.dataset.waUrl;
+      if (!url) return;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
 
     cartOverlay.addEventListener('click', (e) => {
       if (e.target === cartOverlay) {
@@ -2210,6 +2493,7 @@
       }
     });
 
+    renderShotsFilters();
     renderCatalog();
     renderCart();
   </script>
