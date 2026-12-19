@@ -80,6 +80,13 @@
       border-bottom: 1px solid var(--border-subtle);
     }
 
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
     .brand {
       display: flex;
       align-items: center;
@@ -141,6 +148,46 @@
       border-radius: 50%;
       background: var(--gold);
       box-shadow: 0 0 10px var(--gold);
+    }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .cart-btn:hover {
+      background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+      color: var(--bg-night);
+    }
+
+    .cart-count {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--bg-night);
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-btn:hover .cart-count {
+      background: var(--bg-night);
+      color: var(--gold);
     }
 
     /* Заголовок каталога */
@@ -479,7 +526,13 @@
     .spec-value.gold { color: var(--gold); }
     .spec-value.crimson { color: var(--crimson); }
 
-    .btn-ok {
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-add-cart {
       position: relative;
       z-index: 2;
       width: 100%;
@@ -497,12 +550,226 @@
       transition: transform 0.15s ease, filter 0.2s ease;
     }
 
-    .btn-ok:hover {
+    .btn-add-cart:hover {
       filter: brightness(1.06);
+    }
+
+    .btn-add-cart:active {
+      transform: scale(0.99);
+    }
+
+    .btn-ok {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 12px 20px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: var(--radius-md);
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-ok:hover {
+      background: rgba(51, 65, 85, 0.95);
     }
 
     .btn-ok:active {
       transform: scale(0.99);
+    }
+
+    /* Корзина */
+    .cart-dialog {
+      max-width: 580px;
+    }
+
+    .cart-header {
+      padding: 22px 64px 16px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cart-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .cart-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cart-list {
+      padding: 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+
+    .cart-empty {
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 14, 23, 0.78);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .cart-item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cart-item-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .cart-item-price {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.95);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .qty-btn:hover {
+      background: var(--gold);
+      color: var(--bg-night);
+      border-color: transparent;
+    }
+
+    .qty-value {
+      min-width: 22px;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .cart-remove {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+
+    .cart-remove:hover {
+      color: var(--crimson);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .cart-footer {
+      padding: 18px 24px 24px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .cart-total-value {
+      color: var(--gold);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .cart-footer-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-clear-cart {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-clear-cart:hover {
+      background: rgba(239, 68, 68, 0.25);
+    }
+
+    .cart-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 2000;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(19, 24, 38, 0.96);
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .cart-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
@@ -526,9 +793,15 @@
         </div>
       </div>
 
-      <div class="status-badge">
-        <span class="status-dot"></span>
-        <span id="items-count">В наличии: 6 позиций</span>
+      <div class="header-actions">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span id="items-count">В наличии: 6 позиций</span>
+        </div>
+        <button id="open-cart-btn" class="cart-btn" type="button" aria-label="Открыть корзину">
+          <span>Корзина</span>
+          <span id="cart-badge" class="cart-count">0</span>
+        </button>
       </div>
     </header>
 
@@ -546,7 +819,7 @@
     </footer>
   </div>
 
-  <!-- Модальное окно -->
+  <!-- Модальное окно товара -->
   <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
     <div class="modal-dialog">
       <button id="modal-close" class="modal-close" type="button" aria-label="Закрыть окно">
@@ -580,10 +853,44 @@
           </div>
         </div>
 
-        <button id="modal-ok" class="btn-ok" type="button">Понятно, закрыть</button>
+        <div class="modal-actions">
+          <button id="modal-add-cart" class="btn-add-cart" type="button">Добавить в корзину</button>
+          <button id="modal-ok" class="btn-ok" type="button">Понятно, закрыть</button>
+        </div>
       </div>
     </div>
   </div>
+
+  <!-- Модальное окно корзины -->
+  <div id="cart-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cart-title">
+    <div class="modal-dialog cart-dialog">
+      <button id="cart-close" class="modal-close" type="button" aria-label="Закрыть корзину">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="cart-header">
+        <h3 id="cart-title" class="cart-title">Корзина</h3>
+        <p id="cart-subtitle" class="cart-subtitle">Товаров: 0 шт.</p>
+      </div>
+
+      <div id="cart-list" class="cart-list"></div>
+
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Итого:</span>
+          <span id="cart-total" class="cart-total-value">0 ₸</span>
+        </div>
+        <div class="cart-footer-actions">
+          <button id="cart-clear" class="btn-clear-cart" type="button">Очистить</button>
+          <button id="cart-ok" class="btn-ok" type="button">Закрыть корзину</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cart-toast" class="cart-toast" role="status" aria-live="polite"></div>
 
   <script>
     // Замените пути в поле image на свои фотографии (например, в папке images/ рядом с index.html)
@@ -1600,8 +1907,147 @@
     const modalShots = document.getElementById('modal-shots');
     const modalCaliber = document.getElementById('modal-caliber');
     const modalHeight = document.getElementById('modal-height');
+    const modalAddCartBtn = document.getElementById('modal-add-cart');
     const modalCloseBtn = document.getElementById('modal-close');
     const modalOkBtn = document.getElementById('modal-ok');
+
+    const openCartBtn = document.getElementById('open-cart-btn');
+    const cartBadge = document.getElementById('cart-badge');
+    const cartOverlay = document.getElementById('cart-overlay');
+    const cartCloseBtn = document.getElementById('cart-close');
+    const cartOkBtn = document.getElementById('cart-ok');
+    const cartClearBtn = document.getElementById('cart-clear');
+    const cartList = document.getElementById('cart-list');
+    const cartSubtitle = document.getElementById('cart-subtitle');
+    const cartTotal = document.getElementById('cart-total');
+    const cartToast = document.getElementById('cart-toast');
+
+    const CART_STORAGE_KEY = 'zvezdniy_zalp_cart_v1';
+    let currentModalId = null;
+    let toastTimer = null;
+
+    function parsePriceNumber(priceStr) {
+      const digits = String(priceStr || '').replace(/[^\d]/g, '');
+      return digits ? Number(digits) : 0;
+    }
+
+    function formatPrice(num) {
+      return `${Number(num).toLocaleString('ru-RU')} ₸`;
+    }
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    let cart = loadCart();
+
+    function saveCart() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      } catch (_) {}
+    }
+
+    function showToast(text) {
+      cartToast.textContent = text;
+      cartToast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        cartToast.classList.remove('is-visible');
+      }, 2000);
+    }
+
+    function syncBodyScrollLock() {
+      const anyOpen = modalOverlay.classList.contains('is-open') || cartOverlay.classList.contains('is-open');
+      document.body.style.overflow = anyOpen ? 'hidden' : '';
+    }
+
+    function addToCart(id) {
+      const item = fireworks.find((f) => f.id === Number(id));
+      if (!item) return;
+
+      const existing = cart.find((c) => c.id === item.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: item.id, qty: 1 });
+      }
+      saveCart();
+      renderCart();
+      showToast(`Добавлено в корзину: ${item.name}`);
+    }
+
+    function changeCartQty(id, delta) {
+      const idx = cart.findIndex((c) => c.id === Number(id));
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter((c) => c.id !== Number(id));
+      saveCart();
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      let totalQty = 0;
+      let totalSum = 0;
+
+      const rows = cart
+        .map((entry) => {
+          const item = fireworks.find((f) => f.id === entry.id);
+          if (!item) return null;
+          const unitPrice = parsePriceNumber(item.price);
+          totalQty += entry.qty;
+          totalSum += unitPrice * entry.qty;
+          return { item, qty: entry.qty, unitPrice };
+        })
+        .filter(Boolean);
+
+      cartBadge.textContent = String(totalQty);
+      cartSubtitle.textContent = `Товаров: ${totalQty} шт.`;
+      cartTotal.textContent = formatPrice(totalSum);
+
+      if (rows.length === 0) {
+        cartList.innerHTML = '<div class="cart-empty">Корзина пока пуста. Откройте любой салют и нажмите «Добавить в корзину».</div>';
+        return;
+      }
+
+      cartList.innerHTML = rows
+        .map(({ item, qty, unitPrice }) => `
+          <div class="cart-item" data-id="${item.id}">
+            <div class="cart-item-info">
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-meta">${item.shots} • ${formatPrice(unitPrice)} за шт.</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" type="button" data-action="dec" data-id="${item.id}" aria-label="Уменьшить количество">−</button>
+              <span class="qty-value">${qty}</span>
+              <button class="qty-btn" type="button" data-action="inc" data-id="${item.id}" aria-label="Увеличить количество">+</button>
+            </div>
+            <div class="cart-item-price">${formatPrice(unitPrice * qty)}</div>
+            <button class="cart-remove" type="button" data-action="remove" data-id="${item.id}" aria-label="Удалить товар">✕</button>
+          </div>
+        `)
+        .join('');
+    }
 
     // Создаёт <img> с аккуратной заглушкой, если файл фото не найден
     function createProductImage(src, alt) {
@@ -1663,11 +2109,12 @@
       });
     }
 
-    // Открытие модального окна
+    // Открытие модального окна товара
     function openModal(id) {
       const item = fireworks.find((f) => f.id === Number(id));
       if (!item) return;
 
+      currentModalId = item.id;
       modalMedia.innerHTML = '';
       modalMedia.appendChild(createProductImage(item.image, item.name));
       modalTitle.textContent = item.name;
@@ -1679,14 +2126,29 @@
 
       modalOverlay.classList.add('is-open');
       modalOverlay.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
+      syncBodyScrollLock();
     }
 
-    // Закрытие модального окна
+    // Закрытие модального окна товара
     function closeModal() {
       modalOverlay.classList.remove('is-open');
       modalOverlay.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
+      currentModalId = null;
+      syncBodyScrollLock();
+    }
+
+    // Открытие / закрытие корзины
+    function openCart() {
+      renderCart();
+      cartOverlay.classList.add('is-open');
+      cartOverlay.setAttribute('aria-hidden', 'false');
+      syncBodyScrollLock();
+    }
+
+    function closeCart() {
+      cartOverlay.classList.remove('is-open');
+      cartOverlay.setAttribute('aria-hidden', 'true');
+      syncBodyScrollLock();
     }
 
     // Клик по кнопке "Подробнее" в каталоге
@@ -1697,25 +2159,59 @@
       }
     });
 
-    // Явные обработчики закрытия
+    // Добавление в корзину из модального окна товара
+    modalAddCartBtn.addEventListener('click', () => {
+      if (currentModalId !== null) {
+        addToCart(currentModalId);
+      }
+    });
+
+    // Явные обработчики закрытия модального окна товара
     modalOkBtn.addEventListener('click', closeModal);
     modalCloseBtn.addEventListener('click', closeModal);
 
-    // Закрытие по клику именно на тёмный фон (overlay)
     modalOverlay.addEventListener('click', (e) => {
       if (e.target === modalOverlay) {
         closeModal();
       }
     });
 
+    // Обработчики корзины
+    openCartBtn.addEventListener('click', openCart);
+    cartCloseBtn.addEventListener('click', closeCart);
+    cartOkBtn.addEventListener('click', closeCart);
+    cartClearBtn.addEventListener('click', clearCart);
+
+    cartOverlay.addEventListener('click', (e) => {
+      if (e.target === cartOverlay) {
+        closeCart();
+      }
+    });
+
+    cartList.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      const action = btn.dataset.action;
+
+      if (action === 'inc') changeCartQty(id, 1);
+      if (action === 'dec') changeCartQty(id, -1);
+      if (action === 'remove') removeFromCart(id);
+    });
+
     // Закрытие по клавише Escape
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modalOverlay.classList.contains('is-open')) {
-        closeModal();
+      if (e.key === 'Escape') {
+        if (cartOverlay.classList.contains('is-open')) {
+          closeCart();
+        } else if (modalOverlay.classList.contains('is-open')) {
+          closeModal();
+        }
       }
     });
 
     renderCatalog();
+    renderCart();
   </script>
 </body>
 </html>
