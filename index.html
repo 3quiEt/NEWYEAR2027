@@ -2214,7 +2214,7 @@
     function buildWhatsAppOrderText(rows, totalSum) {
       const lines = ['Здравствуйте! Хочу оформить заказ из каталога «Звёздный Залп»:', ''];
       rows.forEach(({ item, qty, unitPrice }, index) => {
-        lines.push(`${index + 1}. ${item.name} (${item.shots}) — ${qty} шт. × ${formatPrice(unitPrice)} = ${formatPrice(unitPrice * qty)}`);
+        lines.push(`${index + 1}. ${item.name} — ${qty} шт. × ${formatPrice(unitPrice)} = ${formatPrice(unitPrice * qty)}`);
       });
       lines.push('', `Итого: ${formatPrice(totalSum)}`);
       return lines.join('\n');
